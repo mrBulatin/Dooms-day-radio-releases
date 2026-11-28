@@ -72,8 +72,9 @@ Both devices can be connected to the phone at the same time.
 - Battery levels of the phone, radio and T-Beam on one screen.
 - Offline guide: how to talk to 112, distress signals, basic first aid.
 - In-app updates.
+- Interface language: English / Russian (More → Language).
 
-The app interface is in Russian.
+**Interface language:** English or Russian — switch any time in **More → Language** (no restart needed). By default the app follows the phone language.
 
 ---
 
