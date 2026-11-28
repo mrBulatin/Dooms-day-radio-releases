@@ -20,6 +20,20 @@ This repository hosts the ready-to-install app builds (see **Releases**). The ap
 
 No soldering required: both boards are ready-made.
 
+### Battery options for the T-Beam
+
+**Option A — cell inside the T-Beam (default).** One Samsung INR18650-35E (or another genuine **unprotected, flat top, 65 mm** 18650) goes straight into the T-Beam holder. Most compact build. The T-Beam's own power chip handles charging and protection.
+
+**Option B — protected cells in an external USB power box.** If you prefer protected 18650 cells (button top, ~67–70 mm), they won't fit the T-Beam holder. Instead:
+
+| Item | Notes |
+|---|---|
+| 18650 power-bank case with **USB-C output** (1, 2 or 4 cells) | Choose one that explicitly fits **protected / button-top** cells (≥70 mm slots) |
+| Protected 18650 cells from a known brand | Buy from a battery specialist shop; avoid "9900 mAh" no-name cells |
+| Short USB-C ↔ USB-C (or USB-A ↔ USB-C) cable | Powers the T-Beam through its USB-C port |
+
+Leave the T-Beam holder empty (or keep an unprotected cell there as a backup — the box will then charge it). Bigger and heavier than option A, but uses cells you can swap and charge separately, and a 2–4 cell box lasts several times longer. The radio (T-Embed) keeps its own built-in battery in both options and can also be powered from the same box.
+
 ---
 
 ## How to connect
