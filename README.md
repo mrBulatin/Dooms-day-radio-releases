@@ -81,16 +81,24 @@ Both devices can be connected to the phone at the same time.
 **Map**
 - Track recording and route back; the map works offline in areas you have already viewed while online.
 
-**Numbers**
-- Spanish emergency services: 112, police, Guardia Civil, fire brigade, ambulance, Protección Civil, Salvamento Marítimo, Red Cross, poison control. Add your own numbers with a colour and description.
+**Header**
+- Two status pills at the top, like a phone's network and battery icons: link (Bluetooth / USB), signal bars and battery for the radio and the T-Beam.
+- Both devices connect in parallel; the app remembers them and reconnects by itself after a dropout, on start and when a USB cable is plugged back in.
 
-**More**
-- Battery levels of the phone, radio and T-Beam on one screen.
-- Offline guide: how to talk to 112, distress signals, basic first aid.
-- In-app updates.
-- Interface language: English / Russian (More → Language).
+**SOS signal**
+- Morse SOS by sound, phone flash and screen, repeated until you stop it.
 
-**Interface language:** English or Russian — switch any time in **More → Language** (no restart needed). By default the app follows the phone language.
+**Settings**
+- Battery levels, interface language, in-app updates, "forget device".
+
+**Help** — offline, in English and Russian, with a table of contents:
+- **The app:** setup and how to use every feature.
+- **Emergency numbers:** Spanish emergency services (112, police, Guardia Civil, fire brigade, ambulance, Protección Civil, Salvamento Marítimo, Red Cross, poison control); tap to call, add your own with a colour and description.
+- **Radio school** for beginners: bands and propagation, how to talk on the radio, the phonetic alphabet, Q-codes, RST, UTC, MAYDAY / PAN-PAN, emergency and calling frequencies, what to listen to and when, mesh etiquette, what Spanish law allows without a licence, how to get an amateur licence in Spain.
+- **Morse code** table and an ear trainer (Koch method).
+- **Printable one-page cheat sheet** (PDF): [English](docs/cheatsheet/en.pdf) · [Russian](docs/cheatsheet/ru.pdf).
+
+**Interface language:** English or Russian — switch any time in **Settings → Language** (no restart needed). By default the app follows the phone language.
 
 ---
 
