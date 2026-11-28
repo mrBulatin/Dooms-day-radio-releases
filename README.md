@@ -4,7 +4,9 @@ An emergency communication kit for when mobile networks and the internet go down
 an **AM / FM / SW / LW radio receiver** plus **chat and SOS with GPS location over LoRa (Meshtastic)**.
 Everything is controlled from an Android phone over Bluetooth.
 
-This repository hosts the ready-to-install app builds (see **Releases**). The app checks for new versions itself and offers to update.
+This repository hosts the ready-to-install Android builds (see **Releases**) and the **desktop version for Mac and Raspberry Pi 400**: **https://mrbulatin.github.io/Dooms-day-radio-releases/app/** — open it in Chrome (Mac) or Chromium (Pi) and click "Install app" in the address bar.
+
+📖 Full user guide: [English](docs/guide/en.md) · [Русский](docs/guide/ru.md)
 
 ---
 

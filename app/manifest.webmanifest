@@ -1,0 +1,1 @@
+{"name":"Dooms day radio","short_name":"DoomsRadio","description":"Emergency radio + Meshtastic mesh chat + SOS","start_url":"/Dooms-day-radio-releases/app/","display":"standalone","background_color":"#1b1b1f","theme_color":"#1b1b1f","lang":"en","scope":"/Dooms-day-radio-releases/app/","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
