@@ -13,6 +13,15 @@
 - **T-Beam power, option A:** an unprotected, flat-top, 65 mm 18650 cell (e.g. Samsung INR18650-35E) straight in the board's holder.
 - **T-Beam power, option B:** protected 18650 cells in a separate power-bank box with a USB-C output, cabled to the T-Beam's USB-C port. Protected cells are longer and don't fit the board's holder.
 
+## Header: link, signal, battery
+At the top of the app (on the phone and on the computer) there are two pills — **Radio** and **Mesh**, like the network and battery icons on a phone:
+- **Bluetooth icon:** green — connected; yellow — searching or connecting; red crossed out — no link. When connected by cable it shows **USB** instead.
+- **Bars:** for the radio — strength of the station being received; for the mesh — signal quality of the last message from the network (by SNR). Grey bars — no data (mesh silent for more than 30 minutes).
+- **Battery and percent:** the device's own charge. **USB** on the T-Beam — powered by the cable.
+- Tapping a pill: on the phone — connect if not connected; on the computer — open that device's tab.
+
+The radio and the T-Beam work **in parallel**. The app remembers them and **reconnects by itself**: after a dropout, on start and (on the computer) when the USB cable is plugged back in. "Disconnect" turns auto-connect off. Replaced a board — "More" → "Forget radio" / "Forget T-Beam".
+
 ## First-time T-Beam setup
 - On a computer, open flasher.meshtastic.org in Chrome, connect the T-Beam with a USB-C cable and install the Meshtastic firmware.
 - After flashing, set the region to **EU_868** (in the official Meshtastic app or the web client at client.meshtastic.org). Without a region the T-Beam won't transmit.
