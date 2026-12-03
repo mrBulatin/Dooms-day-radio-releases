@@ -40,6 +40,15 @@ The radio and the mesh device work **in parallel**. The app remembers them and *
 - The station name (RDS) shows if the station sends it.
 - In an emergency, look for local stations: authorities broadcast instructions. More in "Radio school" → "When and what to listen to".
 
+## Radio: recording and transcription
+- **Record:** Radio tab → "⏺ Record". It records through the phone (or computer) microphone: put it next to the radio speaker and turn the volume up. The bar shows the loudness. On the phone recording continues with the screen off; on the computer keep the app window open.
+- The frequency and station name are added to the recording if the radio is connected.
+- **Listen:** ▶ next to the recording. **Send the audio** — the "Audio" button (on the computer, "Download audio").
+- **Turn it into text:** "Text" → pick the speech language (Auto, English, Español, Українська, Русский) → "Transcribe". You can switch on "Translate to English". The text is saved with the recording; you can copy or share it.
+- **Transcription model** (Settings → Speech to text): *Fast* — for clear speech; *Accurate* — better with noise, accents, Ukrainian and Spanish, but slower and larger. Download it **in advance while you have internet** — after that everything works offline.
+- Transcription takes time: on a phone roughly as long as the recording, longer with the accurate model. On a Raspberry Pi use the fast model only, and expect it to be slow.
+- Timestamps [mm:ss] in the text show where in the recording each phrase starts.
+
 ## Mesh: chat and channels
 - **What it is:** text messages over LoRa radio between Meshtastic devices. No cellular network or internet needed. Messages hop from device to device (up to a few hops).
 - **Who receives them:** only people with Meshtastic devices — your family with T-Echos (or other Meshtastic devices) or mesh nodes around you. Rescue services don't monitor Meshtastic.
