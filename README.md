@@ -51,6 +51,8 @@ Both devices can be connected to the phone at the same time.
 - Full band scan with a list of stations found.
 - Volume, mute, station name (RDS), signal strength.
 - Favourite stations with a name, description and **colour label**; tune in with one tap.
+- **Record the broadcast** through the phone or computer microphone (keeps recording with the phone screen off), listen back, share the audio.
+- **Offline speech-to-text** with Whisper: English, Spanish, Ukrainian, Russian and more, optional translation to English, timestamps. The model (fast ~60–80 MB or accurate ~190–250 MB) downloads once, then works without internet.
 
 **Mesh (Meshtastic over LoRa)**
 - Connects to the mesh device (T-Echo, T-Beam or any Meshtastic node) directly — no need for the official Meshtastic app.
