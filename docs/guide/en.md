@@ -1,31 +1,31 @@
 # The app
 
 ## Quick start
-- Charge the radio (T-Embed) and the T-Beam over USB-C.
-- Screw on the antennas. Never power the T-Beam without its 868 MHz antenna — it can damage the radio module.
+- Charge the radio (T-Embed) and the mesh device (T-Echo) over USB-C.
+- Screw on the antennas. Never power the mesh device without its 868 MHz LoRa antenna — it can damage the radio module.
 - Turn both devices on.
 - In the app: Radio tab → Connect, Mesh tab → Connect.
 - Allow Bluetooth, location and notifications when the phone asks.
 
 ## Devices
 - **Radio — LILYGO T-Embed SI4732.** FM, AM (MW), SW and LW receiver with its own battery and telescopic antenna. Shows up over Bluetooth as "RadioBP".
-- **Comms — LILYGO T-Beam 868 MHz.** Meshtastic LoRa radio plus GPS. Chat and SOS over kilometres without a cellular network.
-- **T-Beam power, option A:** an unprotected, flat-top, 65 mm 18650 cell (e.g. Samsung INR18650-35E) straight in the board's holder.
-- **T-Beam power, option B:** protected 18650 cells in a separate power-bank box with a USB-C output, cabled to the T-Beam's USB-C port. Protected cells are longer and don't fit the board's holder.
+- **Comms (mesh) — LILYGO T-Echo 868 MHz.** Meshtastic LoRa radio, GPS, e-ink screen, built-in battery and case. Chat, SOS, location and tracks over kilometres without a cellular network. The kit is two T-Echos: one in your pocket, one at home or with family.
+- **Other Meshtastic devices** (T-Beam, Heltec, RAK, etc.) work too: the protocol is the same. The app shows the model of the connected device.
 
 ## Header: link, signal, battery
 At the top of the app (on the phone and on the computer) there are two pills — **Radio** and **Mesh**, like the network and battery icons on a phone:
 - **Bluetooth icon:** green — connected; yellow — searching or connecting; red crossed out — no link. When connected by cable it shows **USB** instead.
 - **Bars:** for the radio — strength of the station being received; for the mesh — signal quality of the last message from the network (by SNR). Grey bars — no data (mesh silent for more than 30 minutes).
-- **Battery and percent:** the device's own charge. **USB** on the T-Beam — powered by the cable.
+- **Battery and percent:** the device's own charge. **USB** on the mesh device — powered by the cable.
 - Tapping a pill: on the phone — connect if not connected; on the computer — open that device's tab.
 
-The radio and the T-Beam work **in parallel**. The app remembers them and **reconnects by itself**: after a dropout, on start and (on the computer) when the USB cable is plugged back in. "Disconnect" turns auto-connect off. Replaced a board — "Settings" → "Forget radio" / "Forget T-Beam".
+The radio and the mesh device work **in parallel**. The app remembers them and **reconnects by itself**: after a dropout, on start and (on the computer) when the USB cable is plugged back in. "Disconnect" turns auto-connect off. Replaced a board — "Settings" → "Forget radio" / "Forget mesh device".
 
-## First-time T-Beam setup
-- On a computer, open flasher.meshtastic.org in Chrome, connect the T-Beam with a USB-C cable and install the Meshtastic firmware.
-- After flashing, set the region to **EU_868** (in the official Meshtastic app or the web client at client.meshtastic.org). Without a region the T-Beam won't transmit.
-- On first connection from our app the phone asks for a PIN — it is shown on the T-Beam's screen.
+## First-time mesh device setup (T-Echo)
+- The "Meshtastic" T-Echo variant usually ships with the firmware already installed. If not, or to update: on a computer open flasher.meshtastic.org in Chrome, connect the T-Echo with USB-C and follow the prompts (on the T-Echo the firmware is copied as a file to the "USB drive" that appears after double-pressing the reset button).
+- Connect the device in our app (Mesh → Connect). The phone asks for a PIN — it is shown on the T-Echo's screen.
+- Mesh → Device: set the region to **EU_868** and tap "Save to device". Without a region the device won't transmit.
+- Set the name, role and the rest there too — see "Mesh: device settings".
 
 ## First-time radio setup
 - Radio firmware is the firmware.bin file from the project build. Flash it over USB-C (PlatformIO or an ESP32 web flasher).
@@ -42,15 +42,47 @@ The radio and the T-Beam work **in parallel**. The app remembers them and **reco
 
 ## Mesh: chat and channels
 - **What it is:** text messages over LoRa radio between Meshtastic devices. No cellular network or internet needed. Messages hop from device to device (up to a few hops).
-- **Who receives them:** only people with Meshtastic devices — your family with T-Beams or mesh nodes around you. Rescue services don't monitor Meshtastic.
+- **Who receives them:** only people with Meshtastic devices — your family with T-Echos (or other Meshtastic devices) or mesh nodes around you. Rescue services don't monitor Meshtastic.
 - **Chats:** each channel has its own chat. "Delivered" means at least one node acknowledged the message.
 - **Direct:** People tab → pick a person → Message.
 - **Primary channel (LongFast)** is the shared public one; every Meshtastic node around hears you there.
 - **Your own family channel:** Channels → "Channel by name" → pick a name; leave the key empty for the default or paste your own (base64). To get your family on the same channel, tap "Link" and send it to them — on their side Channels → "From link".
 - **Up to 8 channels** (one primary plus 7 secondary).
 - **People:** devices around you with distance, battery and last-heard time. People with coordinates appear on the map.
-- **Auto-beacon:** the T-Beam broadcasts its position every 5/15/30/60 minutes by itself — even if the phone is dead. More often means more precise but drains the battery faster.
-- **Range:** from a few hundred metres in a city to tens of kilometres from high ground. Keep the T-Beam high with the antenna vertical.
+- **Auto-beacon:** the device broadcasts its position every 5/15/30/60 minutes by itself — even if the phone is dead. More often means more precise but drains the battery faster.
+- **Range:** from a few hundred metres in a city to tens of kilometres from high ground. Keep the device high with the antenna vertical.
+
+## Mesh: my location and track
+Every chat — channel or direct — has two buttons under the messages. Both take coordinates **from the mesh device's own GPS**, not the phone's, so they work even if the phone has no GPS or location is off.
+- **📍 My location** — sends the device position: as a pin (recipients see you on the map) and as text with a map link. If the GPS hasn't updated for a while, the message says "GPS N min ago". No position — go outside and wait.
+- **🧭 Track** — the track window: Start / Stop recording, Clear and "Send here". Points come from the device GPS at the beacon rate and are recorded while the device is connected to the phone (no new points while standing still).
+- Before sending, the track is thinned to 80 points and goes out as several short messages. If one part is lost, the others still show.
+- The recipient sees a card "🧭 Track: N points, X km" with an "On the map" button; the track is drawn on the map in purple.
+- Tip: for track recording set the beacon more often (e.g. 5 minutes) or turn on "Smart beacon" in the device settings.
+
+## Mesh: device settings
+Mesh → Device. At the top — which device you're configuring: **connected** (Bluetooth/USB) or **remote** (over the air). Change what you need and tap "Save to device" — it may reboot afterwards; the app reconnects by itself.
+- **Name:** long (up to 39 characters) and short (up to 4) — how others see you.
+- **Role:**
+  - *Client* — normal mode, for a pocket and for home.
+  - *Client mute* — doesn't relay others' messages (when there are many nodes around).
+  - *Client base* — always relays packets of its favourite nodes.
+  - *Router* — a fixed relay on a roof or hill: always relays. Don't use it on a pocket device or a city window — it will disturb the network.
+  - *Router late* — a relay that fills coverage gaps.
+  - *Tracker*, *Lost and found* — prioritise sending position.
+  - *Hidden*, *Sensor*, *TAK* — special modes.
+- **LoRa radio:** region (**EU_868** in Spain), preset (*Long Fast* by default — must be **the same** for everyone in the network), hop limit (usually 3), transmitter on/off.
+- **GPS:** on/off, how often to update the position, beacon and "smart beacon" (more often when moving).
+- **Power and screen:** power saving (longer battery life but a weaker phone link), screen timeout.
+- **Bluetooth:** random PIN, fixed PIN (6 digits) or no PIN. After changing the PIN, pair the device again.
+- **Reboot** and **Factory reset** (back to factory settings: channels, role, name, region — can't be undone).
+
+## Mesh: remote management
+You can configure one of your devices from another — over the air, no cables. For example, a T-Echo sits on the roof as a router and you change its settings from home.
+- It's protected by keys: only a device whose key is on the "Can manage" list (up to three) can manage it.
+- **To allow:** connect the device to be managed (e.g. the roof one) to the phone. Device → Remote management → "Add a manager" → pick your home device from the list (or paste its key — shown on that device in the same place, "Copy" button).
+- **To manage:** connect the home device, Device → Change → pick the remote one. The app requests its settings over the air (up to 30 seconds), then it works like a connected one.
+- Admin keys can only be changed over a direct connection — not over the air (for security).
 
 ## SOS
 - The SOS tab shows your coordinates in large type, in two formats, ready to read out to the 112 operator.
@@ -63,16 +95,18 @@ The radio and the T-Beam work **in parallel**. The app remembers them and **reco
 ## Dead man's switch
 - Off until you turn it on yourself.
 - Turn it on, pick an interval (2–48 hours), add the SMS numbers and the text.
-- Tap "I'm OK" before the deadline. If you don't, an SOS with your coordinates goes out: over LoRa to all channels (if the T-Beam is connected) and by SMS to the chosen people; the phone also raises an alarm. It repeats every hour until you check in or turn it off.
+- Tap "I'm OK" before the deadline. If you don't, an SOS with your coordinates goes out: over LoRa to all channels (if the mesh device is connected) and by SMS to the chosen people; the phone also raises an alarm. It repeats every hour until you check in or turn it off.
 
 ## Map and track
 - "Record track" logs your path (works in the background). "Way back" draws an orange line.
+- **Blue line** — the track from the mesh device GPS (recording is switched on in a chat with the Track button). **Purple** — tracks sent to you in chats, with the sender's name at the end.
+- "On the map" in a chat opens the map at the sent point or the end of the track.
 - The map works offline only for areas you have already viewed online. Browse the area you need at several zoom levels beforehand.
 
 ## Settings, updates, language
 - **Updates:** the app checks for a new version on launch. Tap Update and confirm Install. Before the first update Android asks you to allow installs from this app.
 - **Language:** Settings → "Язык / Language": Russian or English, no restart needed.
-- **Devices:** "Forget radio" / "Forget T-Beam" if you replaced a board.
+- **Devices:** "Forget radio" / "Forget mesh device" if you replaced a device.
 
 ## Computer: Mac and Raspberry Pi 400
 - Open https://mrbulatin.github.io/Dooms-day-radio-releases/app/ in Chrome (Mac) or Chromium (Pi) and click "Install app" in the address bar — it then runs like a normal program and works offline.
@@ -82,7 +116,8 @@ The radio and the T-Beam work **in parallel**. The app remembers them and **reco
 
 ## Troubleshooting
 - **Radio not found:** is it on, nearby, is the phone's Bluetooth on? Power-cycle the radio.
-- **T-Beam not found:** same checks; make sure it runs Meshtastic firmware with region EU_868.
+- **Mesh device not found:** same checks; make sure it runs Meshtastic firmware with region EU_868.
+- **Remote device doesn't answer:** it must be in range and your device must be on its "Can manage" list. Try "Reload from device".
 - **Messages don't get through:** make sure you and the other person share a channel (name and key). Get higher.
 - **No position:** go outside under open sky; the first satellite fix can take several minutes.
 - **Update won't install:** allow installs from this app in Android settings.
@@ -280,7 +315,7 @@ Q-codes are international three-letter codes. With a question mark they ask, wit
 - **Don't beacon** more often than needed: every 15–30 minutes is usually enough.
 - **Tests** ("radio check") go on your own channel, not the shared one.
 - **SOS on the mesh:** "SOS + what happened + where (coordinates) + how many people". The app fills in the coordinates for you.
-- **Keep relaying on** if your T-Beam sits high up (in a window): you're helping the network around you.
+- **Keep relaying on** if your device sits high up (in a window): you're helping the network around you.
 
 ## 14. Spanish law: what you can do without a licence
 - **Listening to broadcasts** (FM, MW, SW) — all fine.
