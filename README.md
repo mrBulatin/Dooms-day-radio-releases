@@ -15,26 +15,13 @@ This repository hosts the ready-to-install Android builds (see **Releases**) and
 | Device | Purpose | Approx. price |
 |---|---|---|
 | **LILYGO T-Embed SI4732** | Radio receiver: FM 64–108 MHz, AM 520–1710 kHz, SW 2.3–26.1 MHz, LW 153–279 kHz, RDS. Built-in 900 mAh battery, SMA connector, telescopic antenna | ~€40–55 |
-| **LILYGO T-Beam, 868 MHz** (version with soldered OLED) | Meshtastic LoRa radio + GPS. Chat, SOS and location over kilometres, no cellular network needed | ~€35–55 |
-| **18650 cell for the T-Beam** — Samsung INR18650-35E | Powers the T-Beam. Must be **unprotected, flat top, 65 mm long**: "protected" and "button top" cells are longer and don't fit the holder. The board handles charging and protection itself | ~€4–9 |
+| **2× LILYGO T-Echo, 868 MHz** (Meshtastic version) | Meshtastic LoRa radio + GPS, e-ink screen, built-in battery and case. Chat, SOS, location and tracks over kilometres, no cellular network needed. One for you, one for home or family | ~€60 each |
 
-868 MHz is the LoRa band for Europe (licence-free). In other regions, get the T-Beam for your local band.
+868 MHz is the LoRa band for Europe (licence-free). In other regions, get the T-Echo for your local band.
 
-No soldering required: both boards are ready-made.
+Any other Meshtastic device (T-Beam, Heltec, RAK…) also works — the protocol is the same, and the app shows the connected model.
 
-### Battery options for the T-Beam
-
-**Option A — cell inside the T-Beam (default).** One Samsung INR18650-35E (or another genuine **unprotected, flat top, 65 mm** 18650) goes straight into the T-Beam holder. Most compact build. The T-Beam's own power chip handles charging and protection.
-
-**Option B — protected cells in an external USB power box.** If you prefer protected 18650 cells (button top, ~67–70 mm), they won't fit the T-Beam holder. Instead:
-
-| Item | Notes |
-|---|---|
-| 18650 power-bank case with **USB-C output** (1, 2 or 4 cells) | Choose one that explicitly fits **protected / button-top** cells (≥70 mm slots) |
-| Protected 18650 cells from a known brand | Buy from a battery specialist shop; avoid "9900 mAh" no-name cells |
-| Short USB-C ↔ USB-C (or USB-A ↔ USB-C) cable | Powers the T-Beam through its USB-C port |
-
-Leave the T-Beam holder empty (or keep an unprotected cell there as a backup — the box will then charge it). Bigger and heavier than option A, but uses cells you can swap and charge separately, and a 2–4 cell box lasts several times longer. The radio (T-Embed) keeps its own built-in battery in both options and can also be powered from the same box.
+No soldering, no screws, no 3D-printed case: both devices are ready-made with their own batteries.
 
 ---
 
@@ -44,14 +31,14 @@ Leave the T-Beam holder empty (or keep an unprotected cell there as a backup —
    - Connect it to a computer via USB-C and flash the radio firmware (`firmware.bin`).
    - Screw the antenna onto the SMA connector.
    - Once powered on, the radio shows up over Bluetooth as **`RadioBP`**.
-2. **T-Beam**
-   - Insert the 18650 cell (match the + marking on the holder) and screw on the 868 MHz antenna. **Never power the T-Beam without an antenna** — it can damage the radio module.
-   - Flash the standard Meshtastic firmware with the official web flasher at flasher.meshtastic.org (Chrome + USB cable).
-   - Set the region to **EU_868**.
+2. **Mesh device (T-Echo)**
+   - Charge it over USB-C and attach the LoRa antenna. **Never power it without the antenna** — it can damage the radio module.
+   - The Meshtastic version usually ships with the firmware installed; to install or update it use the official web flasher at flasher.meshtastic.org (Chrome + USB cable).
+   - After connecting from the app, set the region to **EU_868** in **Mesh → Device**.
 3. **Phone**
    - Install the APK from Releases (Android 8+). Android will ask you to allow installs from this source.
    - Allow Bluetooth, location and notifications.
-   - **Radio → Connect** finds the radio. **Mesh → Connect** finds the T-Beam. On first pairing the T-Beam may ask for a PIN — it is shown on its screen.
+   - **Radio → Connect** finds the radio. **Mesh → Connect** finds the mesh device. On first pairing it asks for a PIN — it is shown on its screen.
 
 Both devices can be connected to the phone at the same time.
 
@@ -66,12 +53,15 @@ Both devices can be connected to the phone at the same time.
 - Favourite stations with a name, description and **colour label**; tune in with one tap.
 
 **Mesh (Meshtastic over LoRa)**
-- Connects to the T-Beam directly — no need for the official Meshtastic app.
+- Connects to the mesh device (T-Echo, T-Beam or any Meshtastic node) directly — no need for the official Meshtastic app.
 - Channel chats and direct messages, "delivered" status, history stored on the phone.
 - Add a channel by name and key or from a Meshtastic link; share a link to your own channel.
 - People nearby: distance, battery, last seen; people with a location appear on the map.
 - Notifications for new messages; SOS messages arrive separately and loudly.
-- **Position beacon**: the T-Beam broadcasts your location every 5 / 15 / 30 / 60 minutes on its own.
+- **Position beacon**: the device broadcasts your location every 5 / 15 / 30 / 60 minutes on its own.
+- **📍 My location** and **🧭 Track** buttons in every channel and direct chat — both use the mesh device's own GPS. A track is thinned and sent in short parts; recipients get a track card and see it on the map.
+- **Device settings**: name, role (client, router, client base, tracker…), region, LoRa preset, hop limit, GPS and beacon, power saving, screen, Bluetooth PIN, reboot and factory reset.
+- **Remote management** over the air: allow your home device to manage, say, a rooftop router; admin keys are protected and changed only over a direct connection.
 
 **SOS**
 - Your coordinates in large type, in two formats, ready to read out to rescuers.
@@ -79,10 +69,10 @@ Both devices can be connected to the phone at the same time.
 - **Dead man's switch** — off until you turn it on yourself. If you don't tap "I'm OK" before the deadline (2–48 h), an SOS goes out over LoRa and by SMS to chosen contacts, and the phone raises an alarm.
 
 **Map**
-- Track recording and route back; the map works offline in areas you have already viewed while online.
+- Track recording and route back; the mesh device's track and tracks received in chats; "On the map" from a chat message; the map works offline in areas you have already viewed while online.
 
 **Header**
-- Two status pills at the top, like a phone's network and battery icons: link (Bluetooth / USB), signal bars and battery for the radio and the T-Beam.
+- Two status pills at the top, like a phone's network and battery icons: link (Bluetooth / USB), signal bars and battery for the radio and the mesh device.
 - Both devices connect in parallel; the app remembers them and reconnects by itself after a dropout, on start and when a USB cable is plugged back in.
 
 **SOS signal**
