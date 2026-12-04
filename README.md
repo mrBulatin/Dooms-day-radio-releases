@@ -14,7 +14,8 @@ This repository hosts the ready-to-install Android builds (see **Releases**) and
 
 | Device | Purpose | Approx. price |
 |---|---|---|
-| **LILYGO T-Embed SI4732** | Radio receiver: FM 64–108 MHz, AM 520–1710 kHz, SW 2.3–26.1 MHz, LW 153–279 kHz, RDS. Built-in 900 mAh battery, SMA connector, telescopic antenna | ~€40–55 |
+| **ATS Mini receiver** (e.g. AMNVOLT V4, ESP32-S3 + SI4732) | FM 64–108 MHz, LW/MW/SW 150 kHz–30 MHz, AM/LSB/USB. Built-in battery, screen, speaker, telescopic antenna, SMA socket, headphone output. Stock open-source ATS Mini firmware 2.34+ | ~€45–70 |
+| *or* **LILYGO T-Embed SI4732** with our firmware | FM, AM, SW, LW, RDS | ~€40–55 |
 | **2× LILYGO T-Echo, 868 MHz** (Meshtastic version) | Meshtastic LoRa radio + GPS, e-ink screen, built-in battery and case. Chat, SOS, location and tracks over kilometres, no cellular network needed. One for you, one for home or family | ~€60 each |
 
 868 MHz is the LoRa band for Europe (licence-free). In other regions, get the T-Echo for your local band.
@@ -27,10 +28,10 @@ No soldering, no screws, no 3D-printed case: both devices are ready-made with th
 
 ## How to connect
 
-1. **Radio (T-Embed SI4732)**
-   - Connect it to a computer via USB-C and flash the radio firmware (`firmware.bin`).
-   - Screw the antenna onto the SMA connector.
-   - Once powered on, the radio shows up over Bluetooth as **`RadioBP`**.
+1. **Radio (ATS Mini)**
+   - Check Menu → Settings → About: firmware **2.34 or newer** is needed (Bluetooth control). To update, use the release from github.com/esp32-si4732/ats-mini (OSPI variant for N16R8 modules) and the browser flasher at espressif.github.io/esptool-js.
+   - Menu → Settings → Bluetooth → **Ad hoc** (keep the radio's Wi-Fi off). For a cable to the computer: Settings → USB Port → **Ad hoc**.
+   - In the app it shows up as **ATS-Mini**; the app detects the radio type itself. (A T-Embed SI4732 with our `firmware.bin` shows up as `RadioBP` and works too.)
 2. **Mesh device (T-Echo)**
    - Charge it over USB-C and attach the LoRa antenna. **Never power it without the antenna** — it can damage the radio module.
    - The Meshtastic version usually ships with the firmware installed; to install or update it use the official web flasher at flasher.meshtastic.org (Chrome + USB cable).
