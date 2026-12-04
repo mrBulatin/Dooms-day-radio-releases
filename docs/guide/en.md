@@ -1,14 +1,15 @@
 # The app
 
 ## Quick start
-- Charge the radio (T-Embed) and the mesh device (T-Echo) over USB-C.
+- Charge the radio (ATS Mini) and the mesh device (T-Echo) over USB-C.
 - Screw on the antennas. Never power the mesh device without its 868 MHz LoRa antenna — it can damage the radio module.
 - Turn both devices on.
 - In the app: Radio tab → Connect, Mesh tab → Connect.
 - Allow Bluetooth, location and notifications when the phone asks.
 
 ## Devices
-- **Radio — LILYGO T-Embed SI4732.** FM, AM (MW), SW and LW receiver with its own battery and telescopic antenna. Shows up over Bluetooth as "RadioBP".
+- **Radio — ATS Mini (AMNVOLT V4).** FM, MW, LW and SW receiver (150 kHz–30 MHz) with AM, LSB and USB modes. Own battery, screen, speaker, telescopic antenna and SMA socket, headphone output. Shows up over Bluetooth as "ATS-Mini".
+- The earlier option also works — **LILYGO T-Embed SI4732** with our firmware ("RadioBP"). The app detects which radio is connected.
 - **Comms (mesh) — LILYGO T-Echo 868 MHz.** Meshtastic LoRa radio, GPS, e-ink screen, built-in battery and case. Chat, SOS, location and tracks over kilometres without a cellular network. The kit is two T-Echos: one in your pocket, one at home or with family.
 - **Other Meshtastic devices** (T-Beam, Heltec, RAK, etc.) work too: the protocol is the same. The app shows the model of the connected device.
 
@@ -20,6 +21,15 @@ At the top of the app (on the phone and on the computer) there are two pills —
 - Tapping a pill: on the phone — connect if not connected; on the computer — open that device's tab.
 
 The radio and the mesh device work **in parallel**. The app remembers them and **reconnects by itself**: after a dropout, on start and (on the computer) when the USB cable is plugged back in. "Disconnect" turns auto-connect off. Replaced a board — "Settings" → "Forget radio" / "Forget mesh device".
+
+## First-time radio setup (ATS Mini)
+- **Firmware version:** on the radio, Menu → Settings → About. You need **2.34 or newer** (Bluetooth control was added there). If it's older, update it (below).
+- **Update the firmware:** download the archive from github.com/esp32-si4732/ats-mini/releases. For the AMNVOLT V4 (ESP32-S3 N16R8 module) use the **OSPI** variant. Connect the radio to a computer with USB-C, open espressif.github.io/esptool-js in Chrome, Connect → pick the port → add `ats-mini.ino.merged.bin` at address **0x0** → Program. After "Leaving… Hard resetting" press Disconnect and power-cycle the radio. The radio settings are reset.
+- **Bluetooth:** on the radio, Menu → Settings → Bluetooth → Ad hoc. Keep Wi-Fi on the radio off: the firmware authors advise against Bluetooth and Wi-Fi at the same time. Bluetooth control on the ATS Mini is still experimental — if the link drops, connect the computer with a cable.
+- **USB (for the computer):** Menu → Settings → USB Port → Ad hoc, then "Connect via USB" in the app.
+- In the app: Radio → Bluetooth → pick "ATS-Mini". "ATS Mini" appears at the top.
+- **Seek and scan** on the ATS Mini are run by the app: it steps through frequencies and listens to the signal (half a second per step). FM takes about 2 minutes, SW a few minutes; there's a Stop button. The "station here" threshold will be tuned on the real radio.
+- The ATS Mini doesn't send the station name (RDS) to the app — it's shown on the radio's screen.
 
 ## First-time mesh device setup (T-Echo)
 - The "Meshtastic" T-Echo variant usually ships with the firmware already installed. If not, or to update: on a computer open flasher.meshtastic.org in Chrome, connect the T-Echo with USB-C and follow the prompts (on the T-Echo the firmware is copied as a file to the "USB drive" that appears after double-pressing the reset button).
@@ -167,9 +177,9 @@ Tap a number to call it. You can add your own numbers with a name, description a
 | 13 m | 21.45–21.85 | day, high solar years |
 
 ## 3. What our radio receives, and what else you need
-- **The T-Embed receives:** FM broadcasting, LW, MW and SW in AM mode (2.3–26.1 MHz). That means news, foreign broadcasts, bulletins.
+- **Our radio receives:** FM broadcasting, LW, MW and SW (ATS Mini: 150 kHz–30 MHz). That means news, foreign broadcasts, bulletins.
 - **It does not receive** (you need a separate radio): CB 27 MHz, PMR446, aviation, marine, amateur 2 m and 70 cm.
-- **Radio amateurs on SW** (SSB) and telegraphy (CW) can't be understood in AM mode — they sound like "quacking". The SI4732 chip can do SSB; it can be added to the firmware later.
+- **Radio amateurs on SW** (SSB) can't be understood in AM mode — they sound like "quacking". The ATS Mini can do SSB: switch the mode on the radio (LSB below 10 MHz, USB above). Telegraphy (CW) by ear is only for those who know Morse.
 - **A walkie-talkie for home and backpack:** PMR446 — licence-free and simple, but 1–3 km range (more from a hilltop). CB 27 MHz — licence-free in Spain, longer range, channel 9 is the emergency channel.
 
 ## 4. How to talk on the radio
